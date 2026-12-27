@@ -1,0 +1,30 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+*.egg-info/
+
+# Claude Code
+.claude/
+
+# Dependencias
+node_modules/
+
+# Archivos de compilación
+target/
+build/
+
+# Archivos de entorno
+.env
+.env.*
+
+# Cachés de herramientas y empaquetado
+.hypothesis/
+.import_linter_cache/
+dist/
+htmlcov/
+
+# Instrucciones para agentes (no se versionan)
+CLAUDE.md

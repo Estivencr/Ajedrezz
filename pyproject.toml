@@ -1,0 +1,50 @@
+[project]
+name = "ajedrez"
+version = "0.1.0"
+description = "Juego de ajedrez en Python con IA y reversión de jugadas"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+gui = ["pygame-ce>=2.5"]
+dev = ["pygame-ce>=2.5", "pytest>=8", "pytest-cov>=5", "hypothesis>=6", "ruff>=0.6", "mypy>=1.11", "import-linter>=2"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --cov=ajedrez --cov-fail-under=90"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "N"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+# Arquitectura: el dominio NO puede depender de ai ni de ui.
+[tool.importlinter]
+root_package = "ajedrez"
+[[tool.importlinter.contracts]]
+name = "Dominio puro"
+type = "forbidden"
+source_modules = ["ajedrez.domain"]
+forbidden_modules = ["ajedrez.ai", "ajedrez.app", "ajedrez.ui"]
+[[tool.importlinter.contracts]]
+name = "IA no depende de app ni UI"
+type = "forbidden"
+source_modules = ["ajedrez.ai"]
+forbidden_modules = ["ajedrez.app", "ajedrez.ui"]
+[[tool.importlinter.contracts]]
+name = "App no depende de UI"
+type = "forbidden"
+source_modules = ["ajedrez.app"]
+forbidden_modules = ["ajedrez.ui"]
